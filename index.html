@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NovaSMM — Grow Louder</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#0a0a14;--card:#141424;--bd:#26263d;--tx:#eef;--mu:#b3b8d8;--a:#7c5cff;--b:#00d4ff;--ok:#2ee59d;--er:#ff5c7c;--p:#ff4fd8}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:500 15px/1.55 Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,.hd{font-family:Syne,sans-serif}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:380px;height:380px;background:var(--a);top:-100px;left:-80px}.b2{width:320px;height:320px;background:var(--b);bottom:-80px;right:-60px;animation-delay:-5s}.b3{width:240px;height:240px;background:var(--p);top:40%;left:55%;opacity:.25;animation-delay:-9s}
+@keyframes fl{to{transform:translate(60px,50px) scale(1.2)}}
+.g{background:linear-gradient(90deg,var(--a),var(--b),var(--p));background-size:200%;-webkit-background-clip:text;color:transparent;animation:gs 5s linear infinite}
+@keyframes gs{to{background-position:200%}}
+.land{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;max-width:1100px;margin:auto;padding:30px 18px;min-height:100vh;align-items:center}
+@media(max-width:820px){.land{grid-template-columns:minmax(0,1fr);padding-top:20px}}.land>*{min-width:0}
+.logo{display:flex;align-items:center;gap:8px;font:800 20px Syne;margin-bottom:22px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center}
+h1{font-size:clamp(44px,9vw,88px);line-height:.95;letter-spacing:-2px}
+h1 span{display:block;opacity:0;transform:translateY(40px);animation:up .8s forwards}
+h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.3s}
+.out{-webkit-text-stroke:2px #ffffff55;color:transparent}
+@keyframes up{to{opacity:1;transform:none}}
+.sub{color:var(--mu);margin:18px 0;max-width:430px;animation:up .8s .5s both}
+.stats{display:flex;gap:12px;flex-wrap:wrap;animation:up .8s .7s both}
+.st{background:#ffffff0d;border:1px solid var(--bd);backdrop-filter:blur(10px);border-radius:16px;padding:14px 18px}
+.st b{font:800 28px Inter,sans-serif;display:block}.st small{color:var(--mu)}
+.ic{display:flex;gap:10px;margin-top:20px}
+.ic div{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#ffffff0d;border:1px solid var(--bd);animation:bob 3s ease-in-out infinite}
+.ic div:nth-child(2){animation-delay:.4s;color:var(--p)}.ic div:nth-child(3){animation-delay:.8s;color:var(--b)}.ic div:nth-child(4){animation-delay:1.2s;color:var(--ok)}.ic div:nth-child(1){color:var(--er)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mq{overflow:hidden;white-space:nowrap;margin-top:26px;font:800 34px Syne;-webkit-text-stroke:1px #ffffff40;color:transparent}
+.mq div{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.card{background:#141424dd;border:1px solid var(--bd);border-radius:22px;padding:20px;margin-bottom:14px;backdrop-filter:blur(14px);animation:up .6s both}
+.box{padding:26px}
+.tg{display:flex;background:#0e0e1b;border-radius:14px;padding:4px;margin-bottom:16px;position:relative}
+.tg button{flex:1;background:none;position:relative;z-index:1;color:var(--mu)}.tg button.on{color:#fff}
+.tg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:linear-gradient(135deg,var(--a),var(--b));transition:.35s cubic-bezier(.7,0,.2,1)}
+input,select,textarea{width:100%;background:#0e0e1b;border:1px solid var(--bd);color:var(--tx);padding:13px;border-radius:12px;margin:5px 0 10px;font:inherit;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #7c5cff33}
+button{border:0;border-radius:12px;padding:12px 18px;color:#fff;font:600 14px Inter;background:linear-gradient(135deg,var(--a),var(--b));cursor:pointer;transition:.2s}
+button:active{transform:scale(.96)}button.s{padding:7px 11px;font-size:12px}button.r{background:var(--er)}button.k{background:var(--ok);color:#012}button.f{width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;position:sticky;top:0;backdrop-filter:blur(14px);background:#0a0a14cc;z-index:5;border-bottom:1px solid var(--bd)}
+.w{max-width:900px;margin:auto;padding:16px 16px 100px}
+.bal{background:#7c5cff22;border:1px solid var(--a);padding:7px 13px;border-radius:99px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#10101dee;backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav a{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mu);padding:6px;border-radius:12px;cursor:pointer;transition:.25s}
+nav a.on{color:#fff;background:#7c5cff33;transform:translateY(-3px)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 6px;border-bottom:1px solid var(--bd);text-align:left}.sc{overflow-x:auto}
+.Approved,.Completed{color:var(--ok)}.Rejected,.Canceled{color:var(--er)}.Pending{color:#ffc857}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pl div{padding:16px;text-align:center;border:1px solid var(--bd);border-radius:14px;cursor:pointer;font-weight:700;transition:.25s}.pl div.on{border-color:var(--a);background:#7c5cff33;transform:scale(1.05)}
+#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:99;transition:.5s}#ld.x{opacity:0;pointer-events:none}
+.sp{width:54px;height:54px;border-radius:50%;border:4px solid #ffffff15;border-top-color:var(--a);border-right-color:var(--b);animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+.sk{height:60px;border-radius:14px;margin-bottom:10px;background:linear-gradient(90deg,#141424,#22223a,#141424);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200%}}
+#tt{position:fixed;top:16px;left:50%;transform:translate(-50%,-100px);background:#1d1d33;border:1px solid var(--a);padding:12px 20px;border-radius:14px;z-index:100;transition:.4s}#tt.on{transform:translate(-50%,0)}
+.ch{display:flex;flex-direction:column;gap:8px;max-height:48vh;overflow:auto;margin-bottom:10px}
+.m{max-width:80%;padding:10px 13px;border-radius:14px;animation:up .3s both;background:#22223a}.m.me{align-self:flex-end;background:linear-gradient(135deg,var(--a),#5a3fd6)}.m.ad{border:1px solid var(--b)}
+h1 span.g{animation:up .8s .15s forwards,gs 5s linear infinite}
+.mq{max-width:100%}
+.logo img,.top img{width:34px;height:34px;border-radius:10px;object-fit:cover}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:18px;margin:16px 0;scrollbar-width:none;animation:up .8s .8s both}.sl::-webkit-scrollbar{display:none}
+.sd{flex:0 0 100%;scroll-snap-align:center;position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:16/7;background:#22223a;color:#fff;text-decoration:none}
+.sd img{width:100%;height:100%;object-fit:cover}.sd span{position:absolute;left:14px;bottom:10px;font:800 18px Syne;text-shadow:0 2px 10px #000}
+.an{background:linear-gradient(90deg,#7c5cff33,#00d4ff33);padding:8px 14px;font-size:13px;text-align:center;border-bottom:1px solid var(--bd)}
+.ev{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}.ev img{width:64px;height:64px;border-radius:14px;object-fit:cover}.ev small{color:var(--mu)}
+details{border-bottom:1px solid var(--bd);padding:13px 0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';color:var(--b);font-size:18px}details[open] summary::after{content:'－'}details p{color:var(--mu);margin-top:8px;line-height:1.7;animation:up .3s both}
+.ft{text-align:center;color:var(--mu);font-size:13px;margin-top:18px;line-height:1.8}.ft a{color:var(--b);font-weight:600;text-decoration:none}
+.qr{display:block;width:min(260px,100%);margin:14px auto;border-radius:18px;background:#fff;padding:10px}.upi{text-align:center;margin:8px 0 14px}
+label{display:block;font-weight:700;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#cfd4f5;margin-top:6px}
+input,select,textarea{font-weight:600;font-size:16px}
+b,strong{font-weight:800}th{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mu);font-weight:800}td{font-weight:600}
+h2,h3{font-weight:800;letter-spacing:-.2px}.mu{color:var(--mu)}
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.dt>div{background:#0e0e1b;border:1px solid var(--bd);border-radius:14px;padding:12px}.dt .full{grid-column:1/-1}
+.dt small{display:block;color:var(--mu);font-weight:800;text-transform:uppercase;letter-spacing:.9px;font-size:10.5px;margin-bottom:3px}.dt b{font-size:16px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:#0e0e1b;border:1px solid var(--bd);border-radius:14px;padding:14px;margin:6px 0 14px;font-weight:700}.tot b{font-size:22px}
+.mn{display:grid;gap:10px;margin-top:14px}
+.mi{background:#0e0e1b;border:1px solid var(--bd);border-radius:18px;padding:0;transition:.25s}.mi[open]{border-color:var(--a);box-shadow:0 0 0 3px #7c5cff22}
+.mi summary{padding:14px;align-items:center;justify-content:flex-start}.mi summary::after{margin-left:auto}
+.mb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;flex:none}
+.mt small{display:block;color:var(--b);font-weight:800;letter-spacing:1.2px;font-size:11px}.mt b{font:800 17px Syne,sans-serif}
+.mi ol{list-style:none;counter-reset:s;padding:0 16px 16px;margin:0}.mi li{counter-increment:s;position:relative;padding:8px 0 8px 38px;font-weight:600;color:#dfe3ff;animation:up .3s both}
+.mi li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border-radius:50%;background:#7c5cff33;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ft .mb{margin:0 auto 8px}
+:root{--tx:#fff;--mu:#d6d9ee}
+body,h1,h2,h3,.hd,.logo,.mt b,.mq,.st b,.stat b,.sd span{font-family:Inter,system-ui,sans-serif}
+.g{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;animation:none}
+h1 span.g{animation:up .8s .15s forwards}
+.out{-webkit-text-stroke:0;color:#fff}
+h1{letter-spacing:-1px}
+.mq{font-size:26px;font-weight:700;-webkit-text-stroke:0;color:#ffffff99}
+label,.mt small,.dt small,th,.mi li{color:#fff}
+.ft a{color:#fff;text-decoration:underline}
+::placeholder{color:#aeb3d0}
+</style></head><body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="ld"><div class="sp"></div></div><div id="tt"></div><div id="app"></div>
+<script>
+// ====== CONFIG ======
+const SUPA_URL='https://gisgmjnamasmwhobmxvz.supabase.co', SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdpc2dtam5hbWFzbXdob2JteHZ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE4NzQ4NzUsImV4cCI6MjEwNzQ1MDg3NX0.XCDluaAf74jkzUUbvEei890zKr5zG9cBfpPEY06Liag';
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+const S={u:null,p:null,v:'order',set:{},bn:[],ev:[]};
+const $=s=>document.querySelector(s), esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(+n||0).toFixed(2);
+const toast=m=>{const t=$('#tt');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2800)};
+const busy=async(btn,fn)=>{const o=btn.innerHTML;btn.disabled=1;btn.innerHTML='<span class="sp" style="width:16px;height:16px;border-width:2px;display:inline-block;vertical-align:middle"></span>';try{await fn()}catch(e){toast('⚠ '+(e.message||e))}btn.disabled=0;btn.innerHTML=o};
+const skel=()=>'<div class="sk"></div>'.repeat(3);
+const P={heart:'<path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/>',play:'<path d="M7 4v16l13-8z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 0 1 0 7"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rocket:'<path d="M5 19c-1-3 0-5 2-7l5-8c4 0 8 4 8 8l-8 5c-2 2-4 3-7 2zM9 15l-4 4"/>',card:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/>',chat:'<path d="M21 12a8 8 0 0 1-12 7l-6 2 2-5A8 8 0 1 1 21 12z"/>',box:'<path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>'};
+Object.assign(P,{user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="16.5" cy="13.5" r="1.2"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'});
+const ico=n=>`<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
+const count=(el,to)=>{let s=null;const d=1600;const f=t=>{s??=t;const p=Math.min((t-s)/d,1);el.textContent=Math.floor(to*(1-Math.pow(1-p,4))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const FAQ=[[/deposit|payment|paid|utr|fund/,'Open the Deposit page, pay, then submit your UTR. Your balance is added as soon as an admin approves it (usually 5–30 minutes).'],[/order|start|slow|pending|status/,'Orders usually start within 0–24 hours. Make sure your link is public, and check the Orders page for live status.'],[/refund|cancel/,'Please send your order ID here and an admin will review it shortly.'],[/price|rate|cost/,'Prices are shown on the New Order page as soon as you select a service.']];
+
+// ====== BRANDING / BANNERS / EVENTS ======
+const logo=()=>S.set.logo_url?`<img src="${esc(S.set.logo_url)}" alt="">`:`<i>${ico('bolt')}</i>`;
+const hero=()=>{const w=(S.set.tagline||'Grow Louder. Faster.').trim().split(/\s+/);return `<span>${esc(w[0]||'')}</span><span class="g">${esc(w[1]||'')}</span><span class="out">${esc(w.slice(2).join(' '))}</span>`};
+const bannersHTML=()=>S.bn.length?`<div class="sl">${S.bn.map(b=>`<a class="sd" ${b.link?`href="${esc(b.link)}" target="_blank" rel="noopener"`:''}><img src="${esc(b.image_url)}" alt="">${b.title?`<span>${esc(b.title)}</span>`:''}</a>`).join('')}</div>`:'';
+const eventsHTML=()=>S.ev.length?`<div class="card"><h2 class="hd">🎉 Events</h2>${S.ev.map(e=>`<div class="ev">${e.image_url?`<img src="${esc(e.image_url)}" alt="">`:''}<div><b>${esc(e.title)}</b><br><small>${esc(e.description)}</small>${e.ends_at?`<br><small>⏳ ${Math.max(0,Math.ceil((new Date(e.ends_at)-Date.now())/864e5))} days left</small>`:''}</div></div>`).join('')}</div>`:'';
+const footerHTML=()=>{const em=esc(S.set.support_email||'smmdev@555cc.com');
+const M=[['user','Create your account',['Open the <b>Register</b> tab on the home screen.','Enter your name, email and a password (min 6 characters).','Log in with the same email and password.']],
+['wallet','Add funds',['Open the <b>Deposit</b> page.','Pay using the method shown (payment link or QR code).','Submit the <b>UTR / Transaction ID</b> from your payment.','Wait for approval — usually 5–30 minutes. Your balance updates automatically.']],
+['rocket','Place an order',['Open the <b>Order</b> page and pick a category and service.','Read the details panel: price per 1,000, min / max, refill and cancel.','Paste your <b>public</b> link and enter the quantity.','Check the total charge, then tap <b>Place Order</b>.']],
+['box','Track your orders',['<b>Pending</b> — waiting in the queue.','<b>Processing / In progress</b> — delivery has started.','<b>Completed</b> — delivered in full.','<b>Partial / Canceled</b> — the undelivered amount is refunded to your balance.']],
+['shield','Important rules',['Your profile or post must be <b>public</b>.','Do not place two orders on the same link at the same time.','A wrong link can make an order fail.','Orders that have already started cannot be canceled.']],
+['chat','Need help?',['Open the <b>Support</b> tab — our bot replies instantly and an admin follows up.','Or email us at the address below.']]];
+return `<div class="card"><h2 class="hd">User Manual</h2><p class="mu">Everything you need to get started, step by step.</p>
+<div class="mn">${M.map((m,i)=>`<details class="mi"><summary><span class="mb">${ico(m[0])}</span><span class="mt"><small>STEP ${String(i+1).padStart(2,'0')}</small><b>${m[1]}</b></span></summary><ol>${m[2].map(t=>`<li>${t}</li>`).join('')}</ol></details>`).join('')}</div>
+<div class="ft"><span class="mb">${ico('mail')}</span>Customer Support<br><a href="mailto:${em}">${em}</a><br><small>© ${new Date().getFullYear()} ${esc(S.set.site_name)}</small></div></div>`};
+const applyBg=on=>{const b=document.body,bl=document.querySelectorAll('.blob');let custom=false;b.style.background='';
+ if(on&&S.set.login_bg_mode==='image'&&S.set.login_bg_image){b.style.background=`linear-gradient(#0a0a14aa,#0a0a14d9),url('${encodeURI(S.set.login_bg_image)}') center/cover no-repeat`;custom=true}
+ else if(on&&S.set.login_bg_color&&S.set.login_bg_color.toLowerCase()!=='#0a0a14'){b.style.background=S.set.login_bg_color;custom=true}
+ bl.forEach(x=>x.style.display=custom?'none':'')};
+let slT;const initSlider=()=>{clearInterval(slT);const s=document.querySelector('.sl');if(!s||s.children.length<2)return;let i=0;slT=setInterval(()=>{i=(i+1)%s.children.length;s.scrollTo({left:s.clientWidth*i,behavior:'smooth'})},3500)};
+
+// ====== BOOT ======
+async function boot(){
+  const [x,y,z]=await Promise.all([sb.from('smm_settings').select('*').eq('id',1).single(),sb.from('smm_banners').select('*').eq('active',true).order('id',{ascending:false}),sb.from('smm_events').select('*').eq('active',true).order('id',{ascending:false})]);
+  S.set=x.data||{site_name:'NovaSMM',tagline:'Grow Louder. Faster.'};S.bn=y.data||[];S.ev=(z.data||[]).filter(e=>!e.ends_at||new Date(e.ends_at)>new Date());document.title=S.set.site_name;
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){await landing();return done()}
+  S.u=session.user;await loadProfile();shell();done();
+}
+const done=()=>setTimeout(()=>$('#ld').classList.add('x'),350);
+async function loadProfile(){await sb.rpc('smm_ensure_profile');const {data}=await sb.from('smm_profiles').select('*').eq('id',S.u.id).single();S.p=data}
+const out=async()=>{await sb.auth.signOut();location.reload()};
+
+// ====== LANDING / AUTH ======
+async function landing(){applyBg(true);
+  let c={orders:0,users:0};try{const r=await sb.rpc('smm_site_counts');if(r.data)c=r.data}catch(_){}
+  $('#app').innerHTML=`<div class="land"><div>
+   <div class="logo">${logo()}<span class="g">${esc(S.set.site_name)}</span></div>
+   <h1 class="hd">${hero()}</h1>
+   <p class="sub">Followers, likes, views and subscribers — the cheapest and the fastest. Instant start, 24/7 support, secure payments.</p>
+   <div class="stats"><div class="st"><b class="g" id="c1">0</b><small>Total Orders Delivered</small></div><div class="st"><b class="g" id="c2">0</b><small>Happy Users</small></div></div>
+   <div class="ic"><div>${ico('heart')}</div><div>${ico('play')}</div><div>${ico('users')}</div><div>${ico('chart')}</div></div>
+   ${bannersHTML()}<div class="mq"><div>INSTAGRAM • YOUTUBE • TIKTOK • TELEGRAM • FACEBOOK • X • INSTAGRAM • YOUTUBE • TIKTOK • TELEGRAM • FACEBOOK • X •&nbsp;</div></div>
+  </div>
+  <div class="card box"><h2 class="hd" id="ah" style="font-size:28px;margin-bottom:4px">Welcome back</h2><p id="as" style="color:var(--mu);margin-bottom:16px">Log in to start ordering</p>
+   <div class="tg"><i id="pill"></i><button class="on" id="t1">Login</button><button id="t2">Register</button></div>
+   <div id="nm" style="display:none"><input id="fn" placeholder="Full name"></div>
+   <input id="em" type="email" placeholder="Email"><input id="pw" type="password" placeholder="Password (min 6)">
+   <div id="cp" style="display:none"><input id="pw2" type="password" placeholder="Confirm password"></div>
+   <button class="f" id="go">Login</button></div></div><div style="max-width:1100px;margin:auto;padding:0 18px 40px">${footerHTML()}</div>`;
+  count($('#c1'),c.orders);count($('#c2'),c.users);initSlider();
+  let reg=false;
+  const sw=r=>{reg=r;$('#pill').style.transform=r?'translateX(100%)':'none';$('#t1').classList.toggle('on',!r);$('#t2').classList.toggle('on',r);
+    $('#nm').style.display=$('#cp').style.display=r?'block':'none';$('#go').textContent=r?'Create account':'Login';$('#ah').textContent=r?'Join NovaSMM':'Welcome back';$('#as').textContent=r?'Create a free account in 1 minute':'Log in to start ordering'};
+  $('#t1').onclick=()=>sw(false);$('#t2').onclick=()=>sw(true);
+  $('#go').onclick=e=>busy(e.target,async()=>{
+    const email=$('#em').value.trim(),password=$('#pw').value;
+    if(reg){if(!$('#fn').value.trim())throw 'Please enter your name';if(password!==$('#pw2').value)throw 'Passwords do not match';
+      const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$('#fn').value.trim()}}});if(error)throw error;
+      if(data.session){boot()}else toast('✅ Account created! Verify your email, then log in')}
+    else{const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;boot()}});
+}
+
+// ====== SHELL ======
+function shell(){applyBg(false);
+  const nav=[['order','rocket','Order'],['orders','box','Orders'],['dep','card','Deposit'],['sup','chat','Support'],['profile','user','Profile']];
+  $('#app').innerHTML=`<div class="top"><div class="logo" style="margin:0;font-size:18px">${logo()}<span class="g">${esc(S.set.site_name)}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="bal" id="bal">${inr(S.p.balance)}</span><button class="s r" onclick="out()">Exit</button></div></div>
+  ${S.set.announcement?`<div class="an">📢 ${esc(S.set.announcement)}</div>`:''}<div class="w" id="main"></div><nav>${nav.map(n=>`<a data-v="${n[0]}">${ico(n[1])}${n[2]}</a>`).join('')}</nav>`;
+  document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
+  if(S.p.blocked){$('#main').innerHTML='<div class="card"><h2>Account blocked 🚫</h2>Please contact support.</div>';return}
+  go(S.v);
+}
+async function go(v){
+  S.v=v;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  $('#main').innerHTML=skel();await loadProfile();$('#bal').textContent=inr(S.p.balance);
+  ({order:vOrder,orders:vOrders,dep:vDep,sup:vSup,profile:vProfile})[v]();
+}
+
+// ====== VIEWS ======
+async function vOrder(){
+  let sv=[];for(let i=0;;i+=1000){const {data}=await sb.from('smm_services').select('id,platform,category,name,rate,min,max,type,refill,cancel,guarantee,fixed_price,description').eq('active',true).order('category').order('id').range(i,i+999);sv=sv.concat(data||[]);if(!data||data.length<1000)break}
+  const plat=s=>s.platform||(/insta/i.test(s.category)?'Instagram':/you ?tube|\byt\b/i.test(s.category)?'YouTube':/telegram/i.test(s.category)?'Telegram':/premium/i.test(s.category)?'Premium':'Other');
+  sv.forEach(s=>s.src=plat(s));const srcs=['Instagram','YouTube','Telegram','Premium','Other'].filter(p=>sv.some(s=>s.src===p));
+  $('#main').innerHTML=`${bannersHTML()}${eventsHTML()}<div class="card"><h2 class="hd">New Order</h2>
+  <label>Source</label><select id="p">${srcs.map(p=>`<option>${p}</option>`).join('')}</select>
+  <label>Category</label><select id="c"></select><label>Service</label><select id="s"></select>
+  <label>Link</label><input id="l" placeholder="https://..."><label>Quantity</label><input id="q" type="number" inputmode="numeric" placeholder="Enter quantity">
+  <div class="tot"><span>Total charge</span><b id="ch">₹0.00</b></div><button class="f" id="go">Place Order</button></div>
+  <div class="card"><h2 class="hd">Package details</h2><div id="inf"></div></div>`;
+  const n=v=>(+v).toLocaleString('en-IN');
+  const yn=v=>v?'<b style="color:var(--ok)">Yes</b>':'<b style="color:var(--er)">No</b>';
+  const cur=()=>sv.find(x=>x.id==$('#s').value);
+  const fillP=()=>{const cats=[...new Set(sv.filter(x=>x.src===$('#p').value).map(x=>x.category))];$('#c').innerHTML=cats.map(c=>`<option>${esc(c)}</option>`).join('');fillC()};
+  const fillC=()=>{$('#s').innerHTML=sv.filter(x=>x.src===$('#p').value&&x.category===$('#c').value).map(x=>`<option value="${x.id}">${esc(x.name)} — ${x.fixed_price!=null?inr(x.fixed_price):inr(x.rate)+'/1k'}</option>`).join('');info()};
+  const info=()=>{const s=cur(),q=$('#q'),fx=s&&s.fixed_price!=null;
+    if(fx){q.value=s.min;q.readOnly=true;q.dataset.fx=1}else{q.readOnly=false;if(q.dataset.fx){q.value='';delete q.dataset.fx}}
+    $('#inf').innerHTML=s?`<div class="dt"><div class="full"><small>Package</small><b>#${s.id} · ${esc(s.name)}</b></div><div><small>Source</small><b>${esc(s.src)}</b></div><div><small>Category</small><b>${esc(s.category)}</b></div><div><small>${fx?'Package price':'Price / 1,000'}</small><b>${inr(fx?s.fixed_price:s.rate)}</b></div><div><small>${fx?'Quantity':'Min order'}</small><b>${n(s.min)}</b></div>${fx?'':`<div><small>Max order</small><b>${n(s.max)}</b></div>`}<div><small>Refill</small>${yn(s.refill)}</div><div><small>Guarantee</small><b>${esc(!s.guarantee||s.guarantee==='None'?'No guarantee':s.guarantee)}</b></div><div><small>Cancel</small>${yn(s.cancel)}</div>${s.type?`<div><small>Type</small><b>${esc(s.type)}</b></div>`:''}${s.description?`<div class="full"><small>Description</small><span>${esc(s.description)}</span></div>`:''}</div>`:'<p class="mu">Select a service to see its details.</p>';calc()};
+  const calc=()=>{const s=cur();$('#ch').textContent=inr(s?s.rate*(+$('#q').value||0)/1000:0)};
+  $('#p').onchange=fillP;$('#c').onchange=fillC;$('#s').onchange=info;$('#q').oninput=calc;fillP();initSlider();
+  $('#go').onclick=e=>busy(e.target,async()=>{
+    const {data,error}=await sb.rpc('smm_place_order',{sid:+$('#s').value,lnk:$('#l').value.trim(),q:+$('#q').value});if(error)throw error;
+    try{await sb.functions.invoke('smm-provider',{body:{action:'order',order_id:data}})}catch(_){}
+    toast('✅ Order #'+data+' placed');go('orders')});
+}
+async function vOrders(){
+  const render=async()=>{const {data}=await sb.from('smm_orders').select('*,smm_services(name)').eq('user_id',S.u.id).order('id',{ascending:false});
+    $('#main').innerHTML=`<div class="card sc"><h2 class="hd">My Orders</h2><table><tr><th>Order</th><th>Service</th><th>Qty</th><th>Price</th><th>Status</th></tr>${data.map(o=>`<tr><td><b>#${o.id}</b><br><small class="mu">${new Date(o.created_at).toLocaleDateString()}</small></td><td><b>${esc(o.smm_services?.name)}</b><br><small class="mu" style="word-break:break-all">${esc(o.link)}</small></td><td>${(+o.qty).toLocaleString('en-IN')}</td><td><b>${inr(o.charge)}</b></td><td class="${esc(o.status)}"><b>${esc(o.status)}</b></td></tr>`).join('')||'<tr><td colspan=5>No orders yet</td></tr>'}</table></div>`;return data};
+  const d=await render();
+  if(d.some(o=>o.provider_order&&['Pending','Processing','In progress'].includes(o.status))){try{const r=await sb.functions.invoke('smm-provider',{body:{action:'sync'}});if(r.data?.updated>0){await render();await loadProfile();$('#bal').textContent=inr(S.p.balance)}}catch(_){}}
+}
+async function vDep(){
+  const {data:st}=await sb.from('smm_settings').select('deposit_mode,qr_url,qr_upi,min_deposit').eq('id',1).single();
+  if(st?.deposit_mode==='qr')return vDepQR(st);
+  const [{data:pl},{data:dp}]=await Promise.all([sb.from('smm_payment_links').select('*').eq('active',true).order('amount'),sb.from('smm_deposits').select('*').eq('user_id',S.u.id).order('id',{ascending:false})]);
+  let sel=null;
+  $('#main').innerHTML=`<div class="card"><h2 class="hd">Add Funds</h2><p style="color:var(--mu);margin-bottom:12px">Choose an amount → pay → submit your UTR</p>
+  <div class="pl">${pl.map(p=>`<div data-id="${p.id}">${inr(p.amount)}</div>`).join('')||'No payment amounts are available right now'}</div>
+  <div id="pay" style="display:none;margin-top:14px"><a id="pa" target="_blank" rel="noopener"><button class="f k">💸 Pay Now</button></a><br>
+  <input id="utr" placeholder="12-digit UTR / Transaction ID" style="margin-top:12px"><button class="f" id="sub">Submit UTR</button></div></div>
+  <div class="card sc"><h3>History</h3><table>${dp.map(d=>`<tr><td>${inr(d.amount)}</td><td>${esc(d.utr)}</td><td class="${d.status}">${d.status}</td></tr>`).join('')}</table></div>`;
+  document.querySelectorAll('.pl div').forEach(d=>d.onclick=()=>{document.querySelectorAll('.pl div').forEach(x=>x.classList.remove('on'));d.classList.add('on');sel=pl.find(p=>p.id==d.dataset.id);$('#pay').style.display='block';$('#pa').href=sel.url});
+  $('#sub').onclick=e=>busy(e.target,async()=>{const u=$('#utr').value.trim();if(!sel)throw 'Select an amount';if(u.length<8)throw 'Enter a valid UTR';
+    const {error}=await sb.from('smm_deposits').insert({user_id:S.u.id,amount:sel.amount,utr:u});if(error)throw error.code==='23505'?'UTR already used':error;toast('✅ Submitted! Approval pending');go('dep')});
+}
+async function vDepQR(st){
+  const {data:dp}=await sb.from('smm_deposits').select('*').eq('user_id',S.u.id).order('id',{ascending:false});const min=+st.min_deposit||10;
+  $('#main').innerHTML=`<div class="card"><h2 class="hd">Add Funds — QR</h2><p style="color:var(--mu)">Scan the QR code, pay, then submit the amount and your UTR</p>
+  ${st.qr_url?`<img class="qr" src="${esc(st.qr_url)}" alt="QR">`:'<p style="margin:14px 0">The QR code is not available yet.</p>'}
+  ${st.qr_upi?`<div class="upi">UPI ID: <b>${esc(st.qr_upi)}</b> <button class="s" id="cp">Copy</button></div>`:''}
+  <label>Amount paid (min ${inr(min)})</label><input id="qa" type="number" inputmode="decimal" placeholder="₹">
+  <input id="utr" placeholder="12-digit UTR / Transaction ID"><button class="f" id="sub">Submit UTR</button></div>
+  <div class="card sc"><h3>History</h3><table>${dp.map(d=>`<tr><td>${inr(d.amount)}</td><td>${esc(d.utr)}</td><td class="${d.status}">${d.status}</td></tr>`).join('')}</table></div>`;
+  const cp=$('#cp');if(cp)cp.onclick=()=>navigator.clipboard.writeText(st.qr_upi).then(()=>toast('Copied ✅'));
+  $('#sub').onclick=e=>busy(e.target,async()=>{const amt=+$('#qa').value,u=$('#utr').value.trim();if(!(amt>=min))throw 'Minimum '+inr(min)+' deposit';if(u.length<8)throw 'Enter a valid UTR';
+    const {error}=await sb.from('smm_deposits').insert({user_id:S.u.id,amount:amt,utr:u,method:'qr'});if(error)throw error.code==='23505'?'UTR already used':error;toast('✅ Submitted! Approval pending');go('dep')});
+}
+async function vProfile(){
+  const {data:o}=await sb.from('smm_orders').select('charge').eq('user_id',S.u.id);
+  const nm=S.u.user_metadata?.full_name||S.u.email.split('@')[0];const spent=(o||[]).reduce((t,x)=>t+ +x.charge,0);
+  $('#main').innerHTML=`<div class="card" style="text-align:center"><div class="mb" style="width:72px;height:72px;border-radius:50%;margin:0 auto 12px;font:800 28px Inter,sans-serif">${esc(nm[0].toUpperCase())}</div><h2 class="hd">${esc(nm)}</h2><p class="mu" style="margin-bottom:6px">${esc(S.u.email)}</p>
+  <div class="dt" style="text-align:left"><div><small>Balance</small><b>${inr(S.p.balance)}</b></div><div><small>Orders</small><b>${(o||[]).length}</b></div><div><small>Total spent</small><b>${inr(spent)}</b></div><div><small>Member since</small><b>${new Date(S.u.created_at).toLocaleDateString()}</b></div></div>
+  <button class="f r" onclick="out()">Log out</button></div>${footerHTML()}`;
+}
+async function vSup(){
+  const {data}=await sb.from('smm_tickets').select('*').eq('user_id',S.u.id).order('id');
+  $('#main').innerHTML=`<div class="card"><h2 class="hd">Support</h2>${S.set.support_link?`<a href="${esc(S.set.support_link)}" target="_blank" rel="noopener"><button class="f k" style="margin-bottom:12px">💬 Chat on WhatsApp / Telegram</button></a>`:''}<div class="ch" id="ch2">${data.map(t=>`<div class="m ${t.from_admin?'ad':'me'}">${t.from_admin?'👨‍💼 ':''}${esc(t.msg)}</div>`).join('')||'<div class="m">👋 Ask us anything — our bot replies instantly and an admin will follow up.</div>'}</div>
+  <textarea id="tm" rows="2" placeholder="Type your message"></textarea><button class="f" id="se">Send</button></div>`;
+  const b=$('#ch2');b.scrollTop=b.scrollHeight;
+  $('#se').onclick=e=>busy(e.target,async()=>{const m=$('#tm').value.trim();if(!m)return;const {error}=await sb.from('smm_tickets').insert({user_id:S.u.id,msg:m});if(error)throw error;
+    b.insertAdjacentHTML('beforeend',`<div class="m me">${esc(m)}</div>`);$('#tm').value='';
+    const f=FAQ.find(x=>x[0].test(m.toLowerCase()));setTimeout(()=>{b.insertAdjacentHTML('beforeend',`<div class="m">🤖 ${f?f[1]:'Your message has reached our team. We will reply soon.'}</div>`);b.scrollTop=b.scrollHeight},700)});
+}
+boot();
+</script></body></html>
